@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">P08 Technical Interview Practice Coach — Overall System Architecture (L1–L5)</text>
+  <text x="480" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Shows user input, L1–L3 orchestrator, L4 validated tool execution, L5 SQLite state read/update, and validated output</text>
+
+  <!-- Layer 1: Client Interfaces -->
+  <rect x="35" y="90" width="185" height="115" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="127" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">Presentation Layer</text>
+  <text x="127" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Web UI (src/static/index.html)</text>
+  <text x="127" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">CLI Runner (src/cli.py)</text>
+  <text x="127" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">FastAPI REST (src/app.py)</text>
+  <text x="127" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569">Owner: Akshat Jain</text>
+
+  <!-- Layer 2: Orchestrator -->
+  <rect x="285" y="78" width="250" height="145" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="410" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">L1–L3 Dialogue Orchestrator</text>
+  <text x="410" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">src/orchestrator.py</text>
+  <text x="410" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">1. Input sanitization &amp; length guard</text>
+  <text x="410" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">2. Intent &amp; domain-boundary router</text>
+  <text x="410" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">3. Phase state machine</text>
+  <text x="410" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">4. Output validation (ChatResponse)</text>
+  <text x="410" y="211" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569">Owner: SathishKumar R</text>
+
+  <!-- Layer 3: Response Renderer -->
+  <rect x="615" y="90" width="305" height="115" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="767" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#854d0e">Controlled Response Renderer</text>
+  <text x="767" y="133" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">src/llm_client.py</text>
+  <text x="767" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Local deterministic renderer (default)</text>
+  <text x="767" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Optional Ollama / OpenAI-compatible polish</text>
+  <text x="767" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#713f12">Strict rule: LLM cannot alter numeric tool scores</text>
+
+  <!-- Layer 4: L4 Rubric Tool & Question Bank -->
+  <rect x="520" y="285" width="390" height="175" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="715" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#14532d">L4 Validated Tool Layer &amp; Question Bank</text>
+  <text x="715" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#166534">src/rubric_tool.py + data/question_bank.json</text>
+  <text x="715" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Allowlist: score_interview_answer | get_session_summary</text>
+  <text x="715" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Pydantic ScoreAnswerInput validation &amp; injection detector</text>
+  <text x="715" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Weighted Rubric: Tech 35% | Depth 25% | Clarity 20% | Edge 20%</text>
+  <text x="715" y="409" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">16 curated questions across 4 technical tracks</text>
+  <text x="715" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569">Owner: Amit Kumar</text>
+
+  <!-- Layer 5: L5 SQLite Memory -->
+  <rect x="45" y="285" width="395" height="175" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="242" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#4c1d95">L5 Persistent Memory &amp; State Store</text>
+  <text x="242" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b21b6">src/memory_store.py + SQLite (interview_memory.db)</text>
+  <text x="242" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Table: sessions (phase, track, covered_ids, rolling strengths/gaps)</text>
+  <text x="242" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Table: turns (ordered user/coach messages, intent, tool metadata)</text>
+  <text x="242" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Table: answer_history (prompt, answer, overall + criterion scores)</text>
+  <text x="242" y="409" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Methods: build_memory_snapshot() &amp; build_session_summary()</text>
+  <text x="242" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569">Owner: Sridhar S</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="135" x2="283" y2="135" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="251" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1d4ed8">User Turn</text>
+
+  <line x1="283" y1="168" x2="220" y2="168" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="251" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1d4ed8">ChatResponse</text>
+
+  <line x1="535" y1="145" x2="613" y2="145" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="574" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Facts + State</text>
+
+  <!-- State Read / Update Arrows -->
+  <line x1="340" y1="223" x2="275" y2="283" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="255" y1="283" x2="320" y2="223" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="220" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#5b21b6">STATE READ &amp; UPDATE</text>
+
+  <!-- Tool Dispatch Arrows -->
+  <line x1="470" y1="223" x2="620" y2="283" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="588" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#15803d">Validated Tool Call</text>
+
+  <!-- Tool reads L5 for summary -->
+  <line x1="520" y1="372" x2="442" y2="372" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-green)"/>
+  <text x="481" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#15803d">Read Summary</text>
+
+  <text x="480" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Phase I Scope Boundary: L1–L3 Orchestration + L4 Rubric Tools + L5 SQLite Memory (No L9–L16 modules)</text>
+</svg>
