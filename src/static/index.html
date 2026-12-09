@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepCoach AI — Technical Interview Practice</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar-bg: #0b1120;
+      --sidebar-surface: #131c31;
+      --sidebar-border: #1e293b;
+      --sidebar-text: #f1f5f9;
+      --sidebar-muted: #94a3b8;
+
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --good: #15803d;
+      --good-bg: #f0fdf4;
+      --good-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr 370px;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= LEFT DARK SIDEBAR ================= */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      border-right: 1px solid var(--sidebar-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-brand {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-section {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sidebar-muted);
+      margin-bottom: 6px;
+    }
+
+    .sidebar input,
+    .sidebar select {
+      width: 100%;
+      background: var(--sidebar-surface);
+      color: var(--sidebar-text);
+      border: 1px solid #293548;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .sidebar input:focus,
+    .sidebar select:focus {
+      border-color: #3b82f6;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn-start:hover { background: #1d4ed8; }
+    .btn-start:active { transform: translateY(1px); }
+
+    .sessions-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 16px;
+    }
+
+    .sessions-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid #293548;
+      color: var(--sidebar-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { color: #fff; border-color: #475569; }
+
+    .session-card {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      color: var(--sidebar-text);
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .session-card:hover {
+      background: var(--sidebar-surface);
+      border-color: #293548;
+    }
+
+    .session-card.active {
+      background: #172554;
+      border-color: #3b82f6;
+    }
+
+    .session-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .session-card-meta {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dot-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .dot-status.done { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+    .dot-status.live { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--sidebar-border);
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ================= CENTER INTERVIEW STAGE ================= */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 58px;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent-border); color: #1d4ed8; }
+    .pill.good { background: var(--good-bg); border-color: var(--good-border); color: var(--good); }
+    .pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .pill.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+    .pill.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-node {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+    }
+
+    .step-node.done { background: var(--good-bg); border-color: var(--good-border); color: var(--good); }
+    .step-node.current { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Pinned Active Prompt Card */
+    .question-banner {
+      margin: 14px 22px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--accent-border);
+      background: linear-gradient(to right, #f8fbff, #ffffff);
+      border-radius: 10px;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .question-banner.visible { display: block; }
+
+    .qb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .qb-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .qb-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Chat Stream */
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome-hero {
+      margin: auto;
+      max-width: 520px;
+      text-align: center;
+      padding: 28px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+    }
+
+    .welcome-hero h2 {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .welcome-hero p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .track-chip-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .track-chip-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+    }
+
+    .turn-item {
+      display: flex;
+      gap: 11px;
+      max-width: 88%;
+    }
+
+    .turn-item.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .turn-item.coach { align-self: flex-start; }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .avatar.coach { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .avatar.user { background: #0f172a; color: #f8fafc; }
+
+    .turn-content { min-width: 0; }
+
+    .turn-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .turn-item.user .turn-meta { justify-content: flex-end; }
+
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .turn-item.coach .bubble {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .turn-item.user .bubble {
+      background: var(--primary);
+      color: #f8fafc;
+    }
+
+    .eval-inline-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 12.5px;
+    }
+
+    .eval-inline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .concept-chip {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .concept-chip.hit { background: var(--good-bg); border-color: var(--good-border); color: var(--good); }
+    .concept-chip.miss { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+
+    /* Composer */
+    .composer {
+      border-top: 1px solid var(--border);
+      padding: 12px 22px 14px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .composer-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .action-btn.end:hover:not(:disabled) {
+      border-color: var(--bad-border);
+      color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .word-meter {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .input-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .input-box textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.45;
+      resize: none;
+      min-height: 46px;
+      max-height: 150px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-send {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-send:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ================= RIGHT INSPECTOR PANEL ================= */
+    .inspector {
+      border-left: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tabs {
+      height: 58px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    .score-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--ring-color, #2563eb) var(--ring-deg, 0deg), #e2e8f0 0deg);
+      flex-shrink: 0;
+    }
+
+    .score-ring-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .criterion-row { margin-bottom: 11px; }
+    .criterion-row:last-child { margin-bottom: 0; }
+
+    .criterion-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .criterion-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-tile {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+    }
+
+    .stat-tile-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .stat-tile-v { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+
+    .timeline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: var(--surface-subtle);
+      font-size: 12px;
+    }
+
+    pre.json-box {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: "Menlo", "Consolas", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      display: none;
+      z-index: 50;
+    }
+
+    @media (max-width: 1120px) {
+      body {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: auto;
+      }
+      .chat-stream { min-height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">PrepCoach AI</div>
+        <div class="brand-sub">Technical Interview Coach</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="sidebar-label" for="candidateName">Candidate Name</label>
+      <input id="candidateName" type="text" value="SathishKumar" placeholder="Enter candidate name" />
+
+      <label class="sidebar-label" for="trackSelect">Interview Track</label>
+      <select id="trackSelect">
+        <option value="">Choose track in chat...</option>
+        <option value="Backend Python">Backend Python</option>
+        <option value="System Design">System Design</option>
+        <option value="Machine Learning">Machine Learning</option>
+        <option value="SQL & Data Engineering">SQL &amp; Data Engineering</option>
+      </select>
+
+      <button class="btn-start" onclick="startSession()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Start New Interview
+      </button>
+    </div>
+
+    <div class="sessions-wrap">
+      <div class="sessions-head">
+        <span class="sidebar-label" style="margin:0;">Session History</span>
+        <button class="icon-btn" onclick="loadSessionsList()">Refresh</button>
+      </div>
+      <div id="sessionList">
+        <div style="font-size:12px; color:var(--sidebar-muted); padding:4px 2px;">No saved sessions yet.</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>P08 · L1–L5 Engine</span>
+      <span id="healthBadge">SQLite Ready</span>
+    </div>
+  </aside>
+
+  <!-- CENTER WORKSPACE -->
+  <main class="main-stage">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="track-title" id="topbarTitle">Technical Interview Practice</div>
+        <span class="pill" id="phasePill">Idle</span>
+        <span class="pill" id="sessionPill" style="display:none;"></span>
+      </div>
+      <div class="stepper" id="questionStepper" title="Track Question Progress">
+        <div class="step-node">1</div>
+        <div class="step-node">2</div>
+        <div class="step-node">3</div>
+        <div class="step-node">4</div>
+      </div>
+    </header>
+
+    <div class="question-banner" id="questionBanner">
+      <div class="qb-top">
+        <span class="qb-kicker" id="qbKicker">ACTIVE QUESTION</span>
+        <span class="pill accent" id="qbTopicBadge">Topic</span>
+      </div>
+      <div class="qb-text" id="qbText"></div>
+    </div>
+
+    <section class="chat-stream" id="chatLog">
+      <div class="welcome-hero">
+        <div class="pill purple" style="margin-bottom:6px;">L4 Validated Rubric · L5 Persistent Memory</div>
+        <h2>Start a Structured Mock Interview</h2>
+        <p>
+          Pick an engineering track below to launch a session immediately, or configure your name
+          in the left panel. Answers are graded transparently on accuracy, trade-offs, clarity, and edge cases.
+        </p>
+        <div class="track-grid">
+          <button class="track-chip-btn" onclick="quickStartTrack('Backend Python')">
+            <span>Backend Python</span><span>&rarr;</span>
+          </button>
+          <button class="track-chip-btn" onclick="quickStartTrack('System Design')">
+            <span>System Design</span><span>&rarr;</span>
+          </button>
+          <button class="track-chip-btn" onclick="quickStartTrack('Machine Learning')">
+            <span>Machine Learning</span><span>&rarr;</span>
+          </button>
+          <button class="track-chip-btn" onclick="quickStartTrack('SQL & Data Engineering')">
+            <span>SQL &amp; Data Eng</span><span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div class="composer-toolbar">
+        <div class="action-pills">
+          <button class="action-btn" id="hintBtn" onclick="quickSend('Can I get a hint?')" disabled>Hint (no penalty)</button>
+          <button class="action-btn" id="recallBtn" onclick="quickSend('How did I do compared to my earlier answers?')" disabled>Recall Progress</button>
+          <button class="action-btn end" id="endBtn" onclick="quickSend('end interview')" disabled>End &amp; Summarize</button>
+        </div>
+        <div class="word-meter" id="wordMeter">0 words · Target: concepts + trade-off + example</div>
+      </div>
+      <div class="input-box">
+        <textarea
+          id="userInput"
+          placeholder="Explain your approach clearly (Enter to send, Shift+Enter for new line)..."
+          disabled
+        ></textarea>
+        <button class="btn-send" id="sendBtn" onclick="sendMessage()" disabled>
+          <span>Send</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- RIGHT INSPECTOR -->
+  <aside class="inspector">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('rubric', this)">Rubric Score</button>
+      <button class="tab-btn" onclick="switchTab('memory', this)">Memory State</button>
+      <button class="tab-btn" onclick="switchTab('raw', this)">Tool JSON</button>
+    </div>
+
+    <div class="inspector-body">
+      <!-- TAB 1: RUBRIC -->
+      <div id="tab-rubric" class="tab-pane active">
+        <div id="rubricBox">
+          <div class="card">
+            <h3 class="card-title">L4 Rubric Evaluation</h3>
+            <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+              Submit a technical answer to invoke <code>score_interview_answer</code> and inspect the 4-criterion weighted breakdown.
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Scoring Weights</h3>
+            <div class="criterion-head"><span>Technical Accuracy</span><span>35%</span></div>
+            <div class="criterion-head"><span>Depth &amp; Trade-offs</span><span>25%</span></div>
+            <div class="criterion-head"><span>Clarity &amp; Structure</span><span>20%</span></div>
+            <div class="criterion-head" style="margin:0;"><span>Examples &amp; Edge Cases</span><span>20%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MEMORY -->
+      <div id="tab-memory" class="tab-pane">
+        <div id="memoryBox">
+          <div class="card">
+            <h3 class="card-title">L5 SQLite Session Memory</h3>
+            <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+              Retained track state, covered question IDs, and longitudinal answer scores will appear here.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: RAW TOOL JSON -->
+      <div id="tab-raw" class="tab-pane">
+        <div class="card">
+          <h3 class="card-title">Latest API / Tool Payload</h3>
+          <pre class="json-box" id="rawJsonBox">{
+  "status": "waiting_for_turn"
+}</pre>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentSessionId = null;
+    let currentPhase = null;
+    let isSending = false;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + name).classList.add("active");
+    }
+
+    function scoreTone(score) {
+      if (score >= 8.0) return { cls: "good", color: "#15803d" };
+      if (score >= 6.0) return { cls: "accent", color: "#2563eb" };
+      if (score >= 4.0) return { cls: "warn", color: "#d97706" };
+      return { cls: "bad", color: "#dc2626" };
+    }
+
+    function setControlsEnabled(enabled) {
+      document.getElementById("userInput").disabled = !enabled;
+      document.getElementById("sendBtn").disabled = !enabled;
+      document.getElementById("hintBtn").disabled = !enabled;
+      document.getElementById("recallBtn").disabled = !enabled;
+      document.getElementById("endBtn").disabled = !enabled;
+    }
+
+    function updateStepper(coveredIds, activeQId) {
+      const nodes = document.querySelectorAll("#questionStepper .step-node");
+      const doneCount = (coveredIds || []).length;
+      nodes.forEach((node, idx) => {
+        node.classList.remove("done", "current");
+        if (idx < doneCount) {
+          node.classList.add("done");
+          node.textContent = "✓";
+        } else if (idx === doneCount && activeQId) {
+          node.classList.add("current");
+          node.textContent = String(idx + 1);
+        } else {
+          node.textContent = String(idx + 1);
+        }
+      });
+    }
+
+    function extractQuestionFromText(text) {
+      const match = text.match(/(?:Next )?Question \[([A-Z]+-\d+)\s*-\s*([^\]]+)\]:\s*([^\n]+)/);
+      if (!match) return null;
+      return { id: match[1], topic: match[2].trim(), prompt: match[3].trim() };
+    }
+
+    function updateBanner(session, latestText, activeTopic) {
+      const title = document.getElementById("topbarTitle");
+      const phasePill = document.getElementById("phasePill");
+      const sessPill = document.getElementById("sessionPill");
+      const qBanner = document.getElementById("questionBanner");
+
+      currentPhase = session.phase;
+      sessPill.style.display = "inline-flex";
+      sessPill.textContent = session.session_id;
+
+      if (session.phase === "completed") {
+        title.textContent = `${session.track || "Mock Interview"} — Completed`;
+        phasePill.textContent = "Completed";
+        phasePill.className = "pill good";
+        qBanner.classList.remove("visible");
+        setControlsEnabled(false);
+      } else if (session.phase === "awaiting_track") {
+        title.textContent = `Candidate: ${session.candidate_name}`;
+        phasePill.textContent = "Select Track";
+        phasePill.className = "pill warn";
+        qBanner.classList.remove("visible");
+        setControlsEnabled(true);
+      } else {
+        title.textContent = `${session.track} Interview`;
+        phasePill.textContent = session.current_question_id || "In Progress";
+        phasePill.className = "pill accent";
+        setControlsEnabled(true);
+
+        const extracted = latestText ? extractQuestionFromText(latestText) : null;
+        if (extracted) {
+          document.getElementById("qbKicker").textContent = `ACTIVE QUESTION · ${extracted.id}`;
+          document.getElementById("qbTopicBadge").textContent = extracted.topic;
+          document.getElementById("qbText").textContent = extracted.prompt;
+          qBanner.classList.add("visible");
+        } else if (session.current_question_id && activeTopic) {
+          document.getElementById("qbKicker").textContent = `ACTIVE QUESTION · ${session.current_question_id}`;
+          document.getElementById("qbTopicBadge").textContent = activeTopic;
+          qBanner.classList.add("visible");
+        }
+      }
+
+      updateStepper(session.covered_question_ids || [], session.current_question_id);
+    }
+
+    function appendMessage(role, text, metaText, rubricResult) {
+      const log = document.getElementById("chatLog");
+      const hero = log.querySelector(".welcome-hero");
+      if (hero) hero.remove();
+
+      const item = document.createElement("div");
+      item.className = "turn-item " + role;
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar " + role;
+      avatar.textContent = role === "coach" ? "AI" : "YOU";
+
+      const content = document.createElement("div");
+      content.className = "turn-content";
+
+      if (metaText) {
+        const meta = document.createElement("div");
+        meta.className = "turn-meta";
+        meta.textContent = metaText;
+        content.appendChild(meta);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      content.appendChild(bubble);
+
+      if (rubricResult) {
+        const tone = scoreTone(rubricResult.overall_score);
+        const hits = (rubricResult.matched_concepts || [])
+          .map(c => `<span class="concept-chip hit">✓ ${escapeHtml(c)}</span>`).join("");
+        const misses = (rubricResult.missing_concepts || [])
+          .map(c => `<span class="concept-chip miss">Missing: ${escapeHtml(c)}</span>`).join("");
+        const inline = document.createElement("div");
+        inline.className = "eval-inline-card";
+        inline.innerHTML = `
+          <div class="eval-inline-head">
+            <span>L4 Tool: score_interview_answer (${escapeHtml(rubricResult.question_id)})</span>
+            <span class="pill ${tone.cls}">${rubricResult.overall_score}/10 · ${escapeHtml(rubricResult.performance_band)}</span>
+          </div>
+          <div class="chip-row">${hits}${misses}</div>
+        `;
+        content.appendChild(inline);
+      }
+
+      item.appendChild(avatar);
+      item.appendChild(content);
+      log.appendChild(item);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderRubric(rubric) {
+      const box = document.getElementById("rubricBox");
+      if (!rubric) {
+        box.innerHTML = `
+          <div class="card">
+            <h3 class="card-title">L4 Rubric Evaluation</h3>
+            <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+              Submit a technical answer to invoke <code>score_interview_answer</code> and inspect the 4-criterion breakdown.
+            </div>
+          </div>`;
+        return;
+      }
+
+      const tone = scoreTone(rubric.overall_score);
+      const deg = Math.round((rubric.overall_score / 10) * 360);
+
+      const criteriaHtml = rubric.criteria.map(c => {
+        const cTone = scoreTone(c.score);
+        const pct = Math.max(0, Math.min(100, c.score * 10));
+        return `
+          <div class="criterion-row">
+            <div class="criterion-head">
+              <span>${escapeHtml(c.criterion)} (${Math.round(c.weight * 100)}%)</span>
+              <span style="color:${cTone.color};">${c.score}/10</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fg" style="width:${pct}%; background:${cTone.color};"></div>
+            </div>
+            <div class="criterion-desc">${escapeHtml(c.rationale)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const injBanner = rubric.injection_detected
+        ? `<div class="pill bad" style="margin-bottom:10px; width:100%; justify-content:center;">Instruction-override attempt ignored</div>`
+        : "";
+
+      const strengthsHtml = (rubric.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join("");
+      const impHtml = (rubric.improvements || []).map(i => `<li>${escapeHtml(i)}</li>`).join("");
+
+      box.innerHTML = `
+        ${injBanner}
+        <div class="card">
+          <div class="score-summary-row">
+            <div>
+              <div class="card-title" style="margin-bottom:4px;">${escapeHtml(rubric.question_id)} · ${escapeHtml(rubric.topic)}</div>
+              <span class="pill ${tone.cls}">${escapeHtml(rubric.performance_band)}</span>
+            </div>
+            <div class="score-ring" style="--ring-color:${tone.color}; --ring-deg:${deg}deg;">
+              <div class="score-ring-inner">${rubric.overall_score}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Weighted Criteria</h3>
+          ${criteriaHtml}
+        </div>
+        <div class="card">
+          <h3 class="card-title">Actionable Feedback</h3>
+          <div style="font-size:12px; font-weight:600; color:var(--good); margin-bottom:4px;">Strengths</div>
+          <ul style="margin:0 0 10px 16px; padding:0; font-size:12px; color:var(--text-secondary);">${strengthsHtml}</ul>
+          <div style="font-size:12px; font-weight:600; color:var(--warn); margin-bottom:4px;">Improvements</div>
+          <ul style="margin:0 0 0 16px; padding:0; font-size:12px; color:var(--text-secondary);">${impHtml}</ul>
+        </div>
+      `;
+    }
+
+    function renderMemory(mem) {
+      if (!mem) return;
+      const box = document.getElementById("memoryBox");
+      const scores = mem.answer_scores || [];
+      const avg = scores.length
+        ? (scores.reduce((acc, s) => acc + s.score, 0) / scores.length).toFixed(2)
+        : "—";
+
+      const historyHtml = scores.length
+        ? scores.map(s => {
+            const t = scoreTone(s.score);
+            return `
+              <div class="timeline-row">
+                <div><strong>${escapeHtml(s.question_id)}</strong> · ${escapeHtml(s.topic)}</div>
+                <span class="pill ${t.cls}">${s.score}/10</span>
+              </div>
+            `;
+          }).join("")
+        : `<div style="font-size:12px; color:var(--muted);">No graded answers stored yet.</div>`;
+
+      box.innerHTML = `
+        <div class="card">
+          <h3 class="card-title">Retained Session Context</h3>
+          <div class="stat-pair">
+            <div class="stat-tile">
+              <div class="stat-tile-k">Turns Logged</div>
+              <div class="stat-tile-v">${mem.turn_count}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-k">Running Avg</div>
+              <div class="stat-tile-v">${avg}${avg !== "—" ? "/10" : ""}</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:4px;">
+            <strong>Track:</strong> ${escapeHtml(mem.track || "Pending")}
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary);">
+            <strong>Covered Questions:</strong> ${escapeHtml((mem.covered_question_ids || []).join(", ") || "None")}
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Answer History (${scores.length})</h3>
+          ${historyHtml}
+        </div>
+      `;
+    }
+
+    async function loadSessionsList() {
+      const resp = await fetch("/api/sessions");
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const container = document.getElementById("sessionList");
+      const sessions = data.sessions || [];
+      if (!sessions.length) {
+        container.innerHTML = `<div style="font-size:12px; color:var(--sidebar-muted); padding:4px 2px;">No saved sessions yet.</div>`;
+        return;
+      }
+      container.innerHTML = sessions.map(s => {
+        const isDone = s.phase === "completed";
+        const badgeCls = isDone ? "done" : "live";
+        const badgeLabel = isDone ? "done" : "active";
+        return `
+          <button class="session-card ${s.session_id === currentSessionId ? "active" : ""}" onclick="resumeSession('${escapeHtml(s.session_id)}')">
+            <div class="session-card-top">
+              <span>${escapeHtml(s.candidate_name)}</span>
+              <span class="dot-status ${badgeCls}">${badgeLabel}</span>
+            </div>
+            <div class="session-card-meta">
+              <span>${escapeHtml(s.track || "Track pending")}</span>
+              <span>${s.turn_count} turns</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    async function resumeSession(sessionId) {
+      const resp = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/history`);
+      if (!resp.ok) {
+        showToast("Could not load session history.");
+        return;
+      }
+      const data = await resp.json();
+      currentSessionId = data.session.session_id;
+      document.getElementById("chatLog").innerHTML = "";
+
+      let lastCoachText = "";
+      (data.turns || []).forEach(t => {
+        const meta = t.role === "user"
+          ? data.session.candidate_name
+          : `Coach · ${t.intent || "init"}`;
+        appendMessage(t.role, t.content, meta, null);
+        if (t.role === "coach") lastCoachText = t.content;
+      });
+
+      updateBanner(data.session, lastCoachText, null);
+
+      const answers = data.answer_history || [];
+      renderMemory({
+        session_id: data.session.session_id,
+        track: data.session.track,
+        phase: data.session.phase,
+        turn_count: data.session.turn_count,
+        covered_question_ids: data.session.covered_question_ids,
+        answers_recorded: answers.length,
+        answer_scores: answers.map(a => ({
+          question_id: a.question_id,
+          topic: a.topic,
+          score: a.overall_score
+        }))
+      });
+
+      if (answers.length) {
+        const last = answers[answers.length - 1];
+        const weights = {
+          "Technical Accuracy": 0.35,
+          "Depth & Trade-offs": 0.25,
+          "Clarity & Structure": 0.20,
+          "Practical Examples & Edge Cases": 0.20
+        };
+        renderRubric({
+          question_id: last.question_id,
+          topic: last.topic,
+          overall_score: last.overall_score,
+          performance_band: last.overall_score >= 8 ? "Strong" : last.overall_score >= 6 ? "Competent" : last.overall_score >= 4 ? "Developing" : "Needs Work",
+          criteria: Object.entries(last.criteria_scores || {}).map(([k, v]) => ({
+            criterion: k,
+            weight: weights[k] || 0.25,
+            score: v,
+            rationale: "Restored from SQLite answer history."
+          })),
+          strengths: last.strengths || [],
+          improvements: last.improvements || [],
+          injection_detected: false
+        });
+      } else {
+        renderRubric(null);
+      }
+
+      document.getElementById("rawJsonBox").textContent = JSON.stringify(data.summary, null, 2);
+      await loadSessionsList();
+    }
+
+    async function quickStartTrack(track) {
+      document.getElementById("trackSelect").value = track;
+      await startSession();
+    }
+
+    async function startSession() {
+      const candidateName = document.getElementById("candidateName").value.trim() || "Candidate";
+      const track = document.getElementById("trackSelect").value || null;
+      const resp = await fetch("/api/sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidate_name: candidateName, track })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        showToast(data.detail || "Failed to start session");
+        return;
+      }
+      currentSessionId = data.session.session_id;
+      document.getElementById("chatLog").innerHTML = "";
+      appendMessage("coach", data.opening_message, "Coach · Session Initialized", null);
+      updateBanner(data.session, data.opening_message, null);
+      renderMemory(data.memory_snapshot);
+      renderRubric(null);
+      document.getElementById("rawJsonBox").textContent = JSON.stringify(data, null, 2);
+      await loadSessionsList();
+      document.getElementById("userInput").focus();
+    }
+
+    async function quickSend(text) {
+      if (!currentSessionId || currentPhase === "completed" || isSending) return;
+      document.getElementById("userInput").value = text;
+      updateWordMeter();
+      await sendMessage();
+    }
+
+    async function sendMessage() {
+      if (!currentSessionId || currentPhase === "completed" || isSending) return;
+      const input = document.getElementById("userInput");
+      const message = input.value;
+      input.value = "";
+      updateWordMeter();
+
+      isSending = true;
+      setControlsEnabled(false);
+
+      const candidateName = document.getElementById("candidateName").value.trim() || "Candidate";
+      appendMessage("user", message.trim() ? message : "(empty)", candidateName, null);
+
+      try {
+        const resp = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: currentSessionId, message })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          appendMessage("coach", `Error: ${data.detail}`, "System", null);
+          setControlsEnabled(true);
+          return;
+        }
+        const meta = `Coach · ${data.intent} · ${data.tool_used || "no tool"} · ${data.latency_ms} ms`;
+        appendMessage("coach", data.reply, meta, data.rubric_result);
+        updateBanner(
+          {
+            session_id: data.session_id,
+            candidate_name: candidateName,
+            track: data.memory_snapshot.track,
+            phase: data.phase,
+            current_question_id: data.active_question_id,
+            covered_question_ids: data.memory_snapshot.covered_question_ids
+          },
+          data.reply,
+          data.active_topic
+        );
+        renderMemory(data.memory_snapshot);
+        if (data.rubric_result) renderRubric(data.rubric_result);
+        document.getElementById("rawJsonBox").textContent = JSON.stringify(data, null, 2);
+        await loadSessionsList();
+      } catch (err) {
+        showToast("Network error while contacting server.");
+        setControlsEnabled(true);
+      } finally {
+        isSending = false;
+        if (currentPhase !== "completed") {
+          setControlsEnabled(true);
+          document.getElementById("userInput").focus();
+        }
+      }
+    }
+
+    function updateWordMeter() {
+      const text = document.getElementById("userInput").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById("wordMeter").textContent =
+        `${words} word${words === 1 ? "" : "s"} · Target: concepts + trade-off + example`;
+    }
+
+    document.getElementById("userInput").addEventListener("input", updateWordMeter);
+    document.getElementById("userInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    loadSessionsList();
+  </script>
+</body>
+</html>
