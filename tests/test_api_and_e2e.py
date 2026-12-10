@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from src import load_project_env
 from src.app import create_app
 
 BANK_PATH = str(Path(__file__).resolve().parent.parent / "data" / "question_bank.json")
@@ -95,3 +96,14 @@ def test_negative_unknown_session_returns_404(tmp_path: Path) -> None:
     resp = client.post("/api/chat", json={"session_id": "sess-missing", "message": "hello"})
     assert resp.status_code == 404
     assert "Unknown session_id" in resp.json()["detail"]
+
+
+def test_load_project_env_reads_env_file(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("LLM_MODE", raising=False)
+    env_file = tmp_path / ".env"
+    env_file.write_text("LLM_MODE=ollama\n", encoding="utf-8")
+    load_project_env(env_path=env_file)
+    import os
+
+    assert os.getenv("LLM_MODE") == "ollama"
+

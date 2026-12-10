@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from src import load_project_env
 from src.llm_client import CoachingResponseRenderer
 from src.memory_store import MemoryStore, SessionNotFoundError
 from src.models import ChatRequest, ChatResponse, CreateSessionRequest
@@ -31,6 +32,7 @@ def create_app(
     question_bank_path: str | None = None,
 ) -> FastAPI:
     """Application factory enabling clean isolated test instances."""
+    load_project_env()
     resolved_db = db_path or os.getenv("INTERVIEW_DB_PATH", str(BASE_DIR / "data" / "interview_memory.db"))
     resolved_bank = question_bank_path or os.getenv(
         "QUESTION_BANK_PATH", str(BASE_DIR / "data" / "question_bank.json")

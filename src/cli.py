@@ -11,6 +11,7 @@ import argparse
 import os
 from pathlib import Path
 
+from src import load_project_env
 from src.llm_client import CoachingResponseRenderer
 from src.memory_store import MemoryStore, SessionNotFoundError
 from src.models import InterviewPhase
@@ -21,6 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def build_orchestrator(db_path: str | None = None) -> InterviewOrchestrator:
+    load_project_env()
     resolved_db = db_path or os.getenv("INTERVIEW_DB_PATH", str(BASE_DIR / "data" / "interview_memory.db"))
     resolved_bank = os.getenv("QUESTION_BANK_PATH", str(BASE_DIR / "data" / "question_bank.json"))
     memory = MemoryStore(db_path=resolved_db)
