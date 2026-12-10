@@ -4,7 +4,7 @@
 **Scope:** `src/app.py`, `src/cli.py`, `tests/test_api_and_e2e.py`, `tests/generate_evidence.py`
 
 ## 1. Execution Summary
-- Automated test suite (`python3 -m pytest -v`): **14/14 passed** in `0.30s` (`evidence/logs/pytest_run.txt`).
+- Automated test suite (`python3 -m pytest -v`): **15/15 passed** in `0.41s` (`evidence/logs/pytest_run.txt`).
 - End-to-end transcript (`evidence/transcripts/uc1_to_uc5_transcript.txt`): Verified session initialization, track selection, two evaluated answers (`PY-01: 9.23/10`, `PY-02: 6.4/10`), zero-penalty hint request, cross-turn recall (`avg 7.82/10`), and session summary.
 
 ## 2. Negative & Edge-Case Coverage (`evidence/logs/negative_and_edge_tests.txt`)
