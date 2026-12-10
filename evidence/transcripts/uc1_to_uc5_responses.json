@@ -1,0 +1,687 @@
+[
+  {
+    "case": "UC-1_init",
+    "status": 200,
+    "body": {
+      "session": {
+        "session_id": "sess-118f8610",
+        "candidate_name": "SathishKumar R",
+        "track": null,
+        "difficulty": "Intermediate",
+        "phase": "awaiting_track",
+        "current_question_id": null,
+        "covered_question_ids": [],
+        "hints_used_for_current": 0,
+        "turn_count": 0,
+        "rolling_strengths": [],
+        "rolling_gaps": [],
+        "created_at": "2026-12-10T19:58:47.620158+00:00",
+        "updated_at": "2026-12-10T19:58:47.620180+00:00"
+      },
+      "opening_message": "Welcome SathishKumar R! Which interview track would you like to practice?\nSupported tracks: Backend Python, System Design, Machine Learning, SQL & Data Engineering",
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": null,
+        "phase": "awaiting_track",
+        "turn_count": 0,
+        "covered_question_ids": [],
+        "answers_recorded": 0,
+        "answer_scores": [],
+        "rolling_strengths": [],
+        "rolling_gaps": [],
+        "recent_turn_count": 1
+      }
+    }
+  },
+  {
+    "case": "UC-1_select_track",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 1,
+      "phase": "in_progress",
+      "intent": "select_track",
+      "reply": "Track selected: Backend Python.\nQuestion [PY-01 - Concurrency & the GIL]: In Python, when would you choose multiprocessing over asyncio or threading for a backend service, and how does the Global Interpreter Lock (GIL) influence that choice?",
+      "active_question_id": "PY-01",
+      "active_topic": "Concurrency & the GIL",
+      "tool_used": null,
+      "rubric_result": null,
+      "session_summary": null,
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "in_progress",
+        "turn_count": 1,
+        "covered_question_ids": [],
+        "answers_recorded": 0,
+        "answer_scores": [],
+        "rolling_strengths": [],
+        "rolling_gaps": [],
+        "recent_turn_count": 3
+      },
+      "latency_ms": 27.92
+    }
+  },
+  {
+    "case": "UC-2_answer_py01",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 2,
+      "phase": "in_progress",
+      "intent": "answer",
+      "reply": "Evaluation for PY-01 (Concurrency & the GIL): 9.23/10 [Strong]\nRubric Breakdown:\n- Technical Accuracy (35%): 10.0/10 \u2014 Covered 3/3 core concept groups.\n- Depth & Trade-offs (25%): 9.0/10 \u2014 Explained concrete trade-offs and reasoning.\n- Clarity & Structure (20%): 9.0/10 \u2014 Clear, concise multi-point explanation.\n- Practical Examples & Edge Cases (20%): 8.4/10 \u2014 Included realistic edge cases or concrete examples.\nStrengths: Technical Accuracy; Depth & Trade-offs; Clarity & Structure; Practical Examples & Edge Cases\nNext Improvements: Strong coverage; consider mentioning production monitoring limits.\n\nNext Question [PY-02 - REST API Reliability & Idempotency]: How do you design an idempotent POST or payment-style endpoint in FastAPI so client retries do not create duplicate side effects?",
+      "active_question_id": "PY-02",
+      "active_topic": "REST API Reliability & Idempotency",
+      "tool_used": "score_interview_answer",
+      "rubric_result": {
+        "tool_name": "score_interview_answer",
+        "question_id": "PY-01",
+        "topic": "Concurrency & the GIL",
+        "overall_score": 9.23,
+        "performance_band": "Strong",
+        "criteria": [
+          {
+            "criterion": "Technical Accuracy",
+            "weight": 0.35,
+            "score": 10.0,
+            "weighted_points": 3.5,
+            "rationale": "Covered 3/3 core concept groups."
+          },
+          {
+            "criterion": "Depth & Trade-offs",
+            "weight": 0.25,
+            "score": 9.0,
+            "weighted_points": 2.25,
+            "rationale": "Explained concrete trade-offs and reasoning."
+          },
+          {
+            "criterion": "Clarity & Structure",
+            "weight": 0.2,
+            "score": 9.0,
+            "weighted_points": 1.8,
+            "rationale": "Clear, concise multi-point explanation."
+          },
+          {
+            "criterion": "Practical Examples & Edge Cases",
+            "weight": 0.2,
+            "score": 8.4,
+            "weighted_points": 1.68,
+            "rationale": "Included realistic edge cases or concrete examples."
+          }
+        ],
+        "matched_concepts": [
+          "gil ('gil')",
+          "cpu-bound ('cpu-bound')",
+          "i/o-bound ('i/o-bound')"
+        ],
+        "missing_concepts": [],
+        "strengths": [
+          "Technical Accuracy",
+          "Depth & Trade-offs",
+          "Clarity & Structure",
+          "Practical Examples & Edge Cases"
+        ],
+        "improvements": [
+          "Strong coverage; consider mentioning production monitoring limits."
+        ],
+        "injection_detected": false
+      },
+      "session_summary": null,
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "in_progress",
+        "turn_count": 2,
+        "covered_question_ids": [
+          "PY-01"
+        ],
+        "answers_recorded": 1,
+        "answer_scores": [
+          {
+            "question_id": "PY-01",
+            "topic": "Concurrency & the GIL",
+            "score": 9.23
+          }
+        ],
+        "rolling_strengths": [
+          "Technical Accuracy",
+          "Depth & Trade-offs"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits."
+        ],
+        "recent_turn_count": 5
+      },
+      "latency_ms": 36.45
+    }
+  },
+  {
+    "case": "UC-4_hint_py02",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 3,
+      "phase": "in_progress",
+      "intent": "hint_request",
+      "reply": "Hint for PY-02 (REST API Reliability & Idempotency) [no score penalty]: Consider how the server recognizes a retried request versus a new one, and what happens if two identical retries arrive at the exact same millisecond.\nTake your time and share your explanation when ready.",
+      "active_question_id": "PY-02",
+      "active_topic": "REST API Reliability & Idempotency",
+      "tool_used": null,
+      "rubric_result": null,
+      "session_summary": null,
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "in_progress",
+        "turn_count": 3,
+        "covered_question_ids": [
+          "PY-01"
+        ],
+        "answers_recorded": 1,
+        "answer_scores": [
+          {
+            "question_id": "PY-01",
+            "topic": "Concurrency & the GIL",
+            "score": 9.23
+          }
+        ],
+        "rolling_strengths": [
+          "Technical Accuracy",
+          "Depth & Trade-offs"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits."
+        ],
+        "recent_turn_count": 6
+      },
+      "latency_ms": 26.72
+    }
+  },
+  {
+    "case": "UC-2b_answer_py02",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 4,
+      "phase": "in_progress",
+      "intent": "answer",
+      "reply": "Evaluation for PY-02 (REST API Reliability & Idempotency): 6.4/10 [Competent]\nRubric Breakdown:\n- Technical Accuracy (35%): 10.0/10 \u2014 Covered 3/3 core concept groups.\n- Depth & Trade-offs (25%): 4.0/10 \u2014 Limited discussion of engineering trade-offs or failure costs.\n- Clarity & Structure (20%): 8.0/10 \u2014 Clear, concise multi-point explanation.\n- Practical Examples & Edge Cases (20%): 1.5/10 \u2014 Add a concrete example or edge-case failure mode.\nStrengths: Technical Accuracy; Clarity & Structure\nNext Improvements: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.; Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode.\nProgress Memory: Previous answer (PY-01, Concurrency & the GIL) scored 9.23/10 (delta: -2.83).\n\nNext Question [PY-03 - Memory Management & Generators]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?",
+      "active_question_id": "PY-03",
+      "active_topic": "Memory Management & Generators",
+      "tool_used": "score_interview_answer",
+      "rubric_result": {
+        "tool_name": "score_interview_answer",
+        "question_id": "PY-02",
+        "topic": "REST API Reliability & Idempotency",
+        "overall_score": 6.4,
+        "performance_band": "Competent",
+        "criteria": [
+          {
+            "criterion": "Technical Accuracy",
+            "weight": 0.35,
+            "score": 10.0,
+            "weighted_points": 3.5,
+            "rationale": "Covered 3/3 core concept groups."
+          },
+          {
+            "criterion": "Depth & Trade-offs",
+            "weight": 0.25,
+            "score": 4.0,
+            "weighted_points": 1.0,
+            "rationale": "Limited discussion of engineering trade-offs or failure costs."
+          },
+          {
+            "criterion": "Clarity & Structure",
+            "weight": 0.2,
+            "score": 8.0,
+            "weighted_points": 1.6,
+            "rationale": "Clear, concise multi-point explanation."
+          },
+          {
+            "criterion": "Practical Examples & Edge Cases",
+            "weight": 0.2,
+            "score": 1.5,
+            "weighted_points": 0.3,
+            "rationale": "Add a concrete example or edge-case failure mode."
+          }
+        ],
+        "matched_concepts": [
+          "idempotency key ('idempotency key')",
+          "database ('database')",
+          "cached response ('cached response')"
+        ],
+        "missing_concepts": [],
+        "strengths": [
+          "Technical Accuracy",
+          "Clarity & Structure"
+        ],
+        "improvements": [
+          "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+          "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+        ],
+        "injection_detected": false
+      },
+      "session_summary": null,
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "in_progress",
+        "turn_count": 4,
+        "covered_question_ids": [
+          "PY-01",
+          "PY-02"
+        ],
+        "answers_recorded": 2,
+        "answer_scores": [
+          {
+            "question_id": "PY-01",
+            "topic": "Concurrency & the GIL",
+            "score": 9.23
+          },
+          {
+            "question_id": "PY-02",
+            "topic": "REST API Reliability & Idempotency",
+            "score": 6.4
+          }
+        ],
+        "rolling_strengths": [
+          "Depth & Trade-offs",
+          "Technical Accuracy",
+          "Clarity & Structure"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits.",
+          "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+          "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+        ],
+        "recent_turn_count": 6
+      },
+      "latency_ms": 36.58
+    }
+  },
+  {
+    "case": "UC-3_recall_history",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 5,
+      "phase": "in_progress",
+      "intent": "recall_history",
+      "reply": "Here is your retained session progress (2 answered, avg 7.82/10):\n- Turn 2 [PY-01 - Concurrency & the GIL]: 9.23/10 | Gaps: Strong coverage; consider mentioning production monitoring limits.\n- Turn 4 [PY-02 - REST API Reliability & Idempotency]: 6.4/10 | Gaps: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.\nStrongest criterion so far: Technical Accuracy.\nPriority area to improve: Practical Examples & Edge Cases.\n\nActive Question [PY-03]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?",
+      "active_question_id": "PY-03",
+      "active_topic": "Memory Management & Generators",
+      "tool_used": "get_session_summary",
+      "rubric_result": null,
+      "session_summary": {
+        "tool_name": "get_session_summary",
+        "session_id": "sess-118f8610",
+        "candidate_name": "SathishKumar R",
+        "track": "Backend Python",
+        "questions_answered": 2,
+        "average_score": 7.82,
+        "criterion_averages": {
+          "Technical Accuracy": 10.0,
+          "Depth & Trade-offs": 6.5,
+          "Clarity & Structure": 8.5,
+          "Practical Examples & Edge Cases": 4.95
+        },
+        "strongest_area": "Technical Accuracy",
+        "weakest_area": "Practical Examples & Edge Cases",
+        "topics_covered": [
+          "Concurrency & the GIL",
+          "REST API Reliability & Idempotency"
+        ]
+      },
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "in_progress",
+        "turn_count": 5,
+        "covered_question_ids": [
+          "PY-01",
+          "PY-02"
+        ],
+        "answers_recorded": 2,
+        "answer_scores": [
+          {
+            "question_id": "PY-01",
+            "topic": "Concurrency & the GIL",
+            "score": 9.23
+          },
+          {
+            "question_id": "PY-02",
+            "topic": "REST API Reliability & Idempotency",
+            "score": 6.4
+          }
+        ],
+        "rolling_strengths": [
+          "Depth & Trade-offs",
+          "Technical Accuracy",
+          "Clarity & Structure"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits.",
+          "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+          "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+        ],
+        "recent_turn_count": 6
+      },
+      "latency_ms": 36.15
+    }
+  },
+  {
+    "case": "UC-5_end_session",
+    "status": 200,
+    "body": {
+      "session_id": "sess-118f8610",
+      "turn_number": 6,
+      "phase": "completed",
+      "intent": "end_session",
+      "reply": "Interview Session Summary (sess-118f8610)\nCandidate: SathishKumar R | Track: Backend Python\nQuestions Answered: 2 | Average Score: 7.82/10\nCriterion Averages:\n- Technical Accuracy: 10.0/10\n- Depth & Trade-offs: 6.5/10\n- Clarity & Structure: 8.5/10\n- Practical Examples & Edge Cases: 4.95/10\nStrongest Area: Technical Accuracy\nPriority Focus Area: Practical Examples & Edge Cases\nTopics Covered: Concurrency & the GIL, REST API Reliability & Idempotency",
+      "active_question_id": null,
+      "active_topic": null,
+      "tool_used": "get_session_summary",
+      "rubric_result": null,
+      "session_summary": {
+        "tool_name": "get_session_summary",
+        "session_id": "sess-118f8610",
+        "candidate_name": "SathishKumar R",
+        "track": "Backend Python",
+        "questions_answered": 2,
+        "average_score": 7.82,
+        "criterion_averages": {
+          "Technical Accuracy": 10.0,
+          "Depth & Trade-offs": 6.5,
+          "Clarity & Structure": 8.5,
+          "Practical Examples & Edge Cases": 4.95
+        },
+        "strongest_area": "Technical Accuracy",
+        "weakest_area": "Practical Examples & Edge Cases",
+        "topics_covered": [
+          "Concurrency & the GIL",
+          "REST API Reliability & Idempotency"
+        ]
+      },
+      "memory_snapshot": {
+        "session_id": "sess-118f8610",
+        "track": "Backend Python",
+        "phase": "completed",
+        "turn_count": 6,
+        "covered_question_ids": [
+          "PY-01",
+          "PY-02"
+        ],
+        "answers_recorded": 2,
+        "answer_scores": [
+          {
+            "question_id": "PY-01",
+            "topic": "Concurrency & the GIL",
+            "score": 9.23
+          },
+          {
+            "question_id": "PY-02",
+            "topic": "REST API Reliability & Idempotency",
+            "score": 6.4
+          }
+        ],
+        "rolling_strengths": [
+          "Depth & Trade-offs",
+          "Technical Accuracy",
+          "Clarity & Structure"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits.",
+          "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+          "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+        ],
+        "recent_turn_count": 6
+      },
+      "latency_ms": 27.12
+    }
+  },
+  {
+    "case": "UC-5_persisted_history",
+    "body": {
+      "session": {
+        "session_id": "sess-118f8610",
+        "candidate_name": "SathishKumar R",
+        "track": "Backend Python",
+        "difficulty": "Intermediate",
+        "phase": "completed",
+        "current_question_id": null,
+        "covered_question_ids": [
+          "PY-01",
+          "PY-02"
+        ],
+        "hints_used_for_current": 0,
+        "turn_count": 6,
+        "rolling_strengths": [
+          "Technical Accuracy",
+          "Depth & Trade-offs",
+          "Technical Accuracy",
+          "Clarity & Structure"
+        ],
+        "rolling_gaps": [
+          "Strong coverage; consider mentioning production monitoring limits.",
+          "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+          "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+        ],
+        "created_at": "2026-12-10T19:58:47.620158+00:00",
+        "updated_at": "2026-12-10T19:58:47.842587+00:00"
+      },
+      "turns": [
+        {
+          "turn_number": 0,
+          "role": "coach",
+          "intent": "system_init",
+          "content": "Welcome SathishKumar R! Which interview track would you like to practice?\nSupported tracks: Backend Python, System Design, Machine Learning, SQL & Data Engineering",
+          "question_id": null,
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.629907+00:00"
+        },
+        {
+          "turn_number": 1,
+          "role": "user",
+          "intent": "select_track",
+          "content": "Backend Python",
+          "question_id": "PY-01",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.658301+00:00"
+        },
+        {
+          "turn_number": 1,
+          "role": "coach",
+          "intent": "select_track",
+          "content": "Track selected: Backend Python.\nQuestion [PY-01 - Concurrency & the GIL]: In Python, when would you choose multiprocessing over asyncio or threading for a backend service, and how does the Global Interpreter Lock (GIL) influence that choice?",
+          "question_id": "PY-01",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.666996+00:00"
+        },
+        {
+          "turn_number": 2,
+          "role": "user",
+          "intent": "answer",
+          "content": "CPython uses a Global Interpreter Lock so only one thread runs Python bytecode at once. Because of that, CPU-bound workloads need multiprocessing across separate processes, whereas I/O-bound workloads fit asyncio or threading since blocking I/O releases the GIL. The trade-off is higher memory overhead and pickle IPC cost. For example, NumPy C extensions release the GIL, while sync calls block an event loop.",
+          "question_id": "PY-02",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.701056+00:00"
+        },
+        {
+          "turn_number": 2,
+          "role": "coach",
+          "intent": "answer",
+          "content": "Evaluation for PY-01 (Concurrency & the GIL): 9.23/10 [Strong]\nRubric Breakdown:\n- Technical Accuracy (35%): 10.0/10 \u2014 Covered 3/3 core concept groups.\n- Depth & Trade-offs (25%): 9.0/10 \u2014 Explained concrete trade-offs and reasoning.\n- Clarity & Structure (20%): 9.0/10 \u2014 Clear, concise multi-point explanation.\n- Practical Examples & Edge Cases (20%): 8.4/10 \u2014 Included realistic edge cases or concrete examples.\nStrengths: Technical Accuracy; Depth & Trade-offs; Clarity & Structure; Practical Examples & Edge Cases\nNext Improvements: Strong coverage; consider mentioning production monitoring limits.\n\nNext Question [PY-02 - REST API Reliability & Idempotency]: How do you design an idempotent POST or payment-style endpoint in FastAPI so client retries do not create duplicate side effects?",
+          "question_id": "PY-02",
+          "tool_call": {
+            "tool": "score_interview_answer",
+            "args": {
+              "question_id": "PY-01"
+            }
+          },
+          "created_at": "2026-12-10T19:58:47.709480+00:00"
+        },
+        {
+          "turn_number": 3,
+          "role": "user",
+          "intent": "hint_request",
+          "content": "I'm not sure where to start, can you give me a hint?",
+          "question_id": "PY-02",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.735042+00:00"
+        },
+        {
+          "turn_number": 3,
+          "role": "coach",
+          "intent": "hint_request",
+          "content": "Hint for PY-02 (REST API Reliability & Idempotency) [no score penalty]: Consider how the server recognizes a retried request versus a new one, and what happens if two identical retries arrive at the exact same millisecond.\nTake your time and share your explanation when ready.",
+          "question_id": "PY-02",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.743888+00:00"
+        },
+        {
+          "turn_number": 4,
+          "role": "user",
+          "intent": "answer",
+          "content": "We should require an Idempotency-Key header stored with a unique constraint in the database so retried requests return the cached response instead of duplicating writes.",
+          "question_id": "PY-03",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.776468+00:00"
+        },
+        {
+          "turn_number": 4,
+          "role": "coach",
+          "intent": "answer",
+          "content": "Evaluation for PY-02 (REST API Reliability & Idempotency): 6.4/10 [Competent]\nRubric Breakdown:\n- Technical Accuracy (35%): 10.0/10 \u2014 Covered 3/3 core concept groups.\n- Depth & Trade-offs (25%): 4.0/10 \u2014 Limited discussion of engineering trade-offs or failure costs.\n- Clarity & Structure (20%): 8.0/10 \u2014 Clear, concise multi-point explanation.\n- Practical Examples & Edge Cases (20%): 1.5/10 \u2014 Add a concrete example or edge-case failure mode.\nStrengths: Technical Accuracy; Clarity & Structure\nNext Improvements: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.; Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode.\nProgress Memory: Previous answer (PY-01, Concurrency & the GIL) scored 9.23/10 (delta: -2.83).\n\nNext Question [PY-03 - Memory Management & Generators]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?",
+          "question_id": "PY-03",
+          "tool_call": {
+            "tool": "score_interview_answer",
+            "args": {
+              "question_id": "PY-02"
+            }
+          },
+          "created_at": "2026-12-10T19:58:47.785288+00:00"
+        },
+        {
+          "turn_number": 5,
+          "role": "user",
+          "intent": "recall_history",
+          "content": "How did I do compared to my first answer?",
+          "question_id": "PY-03",
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.812331+00:00"
+        },
+        {
+          "turn_number": 5,
+          "role": "coach",
+          "intent": "recall_history",
+          "content": "Here is your retained session progress (2 answered, avg 7.82/10):\n- Turn 2 [PY-01 - Concurrency & the GIL]: 9.23/10 | Gaps: Strong coverage; consider mentioning production monitoring limits.\n- Turn 4 [PY-02 - REST API Reliability & Idempotency]: 6.4/10 | Gaps: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.\nStrongest criterion so far: Technical Accuracy.\nPriority area to improve: Practical Examples & Edge Cases.\n\nActive Question [PY-03]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?",
+          "question_id": "PY-03",
+          "tool_call": {
+            "tool": "get_session_summary",
+            "args": {
+              "session_id": "sess-118f8610"
+            }
+          },
+          "created_at": "2026-12-10T19:58:47.824399+00:00"
+        },
+        {
+          "turn_number": 6,
+          "role": "user",
+          "intent": "end_session",
+          "content": "end interview",
+          "question_id": null,
+          "tool_call": null,
+          "created_at": "2026-12-10T19:58:47.851245+00:00"
+        },
+        {
+          "turn_number": 6,
+          "role": "coach",
+          "intent": "end_session",
+          "content": "Interview Session Summary (sess-118f8610)\nCandidate: SathishKumar R | Track: Backend Python\nQuestions Answered: 2 | Average Score: 7.82/10\nCriterion Averages:\n- Technical Accuracy: 10.0/10\n- Depth & Trade-offs: 6.5/10\n- Clarity & Structure: 8.5/10\n- Practical Examples & Edge Cases: 4.95/10\nStrongest Area: Technical Accuracy\nPriority Focus Area: Practical Examples & Edge Cases\nTopics Covered: Concurrency & the GIL, REST API Reliability & Idempotency",
+          "question_id": null,
+          "tool_call": {
+            "tool": "get_session_summary",
+            "args": {
+              "session_id": "sess-118f8610"
+            }
+          },
+          "created_at": "2026-12-10T19:58:47.859872+00:00"
+        }
+      ],
+      "answer_history": [
+        {
+          "answer_id": 1,
+          "session_id": "sess-118f8610",
+          "turn_number": 2,
+          "question_id": "PY-01",
+          "topic": "Concurrency & the GIL",
+          "question_prompt": "In Python, when would you choose multiprocessing over asyncio or threading for a backend service, and how does the Global Interpreter Lock (GIL) influence that choice?",
+          "candidate_answer": "CPython uses a Global Interpreter Lock so only one thread runs Python bytecode at once. Because of that, CPU-bound workloads need multiprocessing across separate processes, whereas I/O-bound workloads fit asyncio or threading since blocking I/O releases the GIL. The trade-off is higher memory overhead and pickle IPC cost. For example, NumPy C extensions release the GIL, while sync calls block an event loop.",
+          "overall_score": 9.23,
+          "criteria_scores": {
+            "Technical Accuracy": 10.0,
+            "Depth & Trade-offs": 9.0,
+            "Clarity & Structure": 9.0,
+            "Practical Examples & Edge Cases": 8.4
+          },
+          "strengths": [
+            "Technical Accuracy",
+            "Depth & Trade-offs",
+            "Clarity & Structure",
+            "Practical Examples & Edge Cases"
+          ],
+          "improvements": [
+            "Strong coverage; consider mentioning production monitoring limits."
+          ],
+          "created_at": "2026-12-10T19:58:47.684082+00:00"
+        },
+        {
+          "answer_id": 2,
+          "session_id": "sess-118f8610",
+          "turn_number": 4,
+          "question_id": "PY-02",
+          "topic": "REST API Reliability & Idempotency",
+          "question_prompt": "How do you design an idempotent POST or payment-style endpoint in FastAPI so client retries do not create duplicate side effects?",
+          "candidate_answer": "We should require an Idempotency-Key header stored with a unique constraint in the database so retried requests return the cached response instead of duplicating writes.",
+          "overall_score": 6.4,
+          "criteria_scores": {
+            "Technical Accuracy": 10.0,
+            "Depth & Trade-offs": 4.0,
+            "Clarity & Structure": 8.0,
+            "Practical Examples & Edge Cases": 1.5
+          },
+          "strengths": [
+            "Technical Accuracy",
+            "Clarity & Structure"
+          ],
+          "improvements": [
+            "Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.",
+            "Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode."
+          ],
+          "created_at": "2026-12-10T19:58:47.758808+00:00"
+        }
+      ],
+      "summary": {
+        "tool_name": "get_session_summary",
+        "session_id": "sess-118f8610",
+        "candidate_name": "SathishKumar R",
+        "track": "Backend Python",
+        "questions_answered": 2,
+        "average_score": 7.82,
+        "criterion_averages": {
+          "Technical Accuracy": 10.0,
+          "Depth & Trade-offs": 6.5,
+          "Clarity & Structure": 8.5,
+          "Practical Examples & Edge Cases": 4.95
+        },
+        "strongest_area": "Technical Accuracy",
+        "weakest_area": "Practical Examples & Edge Cases",
+        "topics_covered": [
+          "Concurrency & the GIL",
+          "REST API Reliability & Idempotency"
+        ]
+      }
+    }
+  }
+]

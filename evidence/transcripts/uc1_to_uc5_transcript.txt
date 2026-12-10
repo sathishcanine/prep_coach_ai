@@ -1,0 +1,70 @@
+=== UC-1: Session Init (sess-118f8610) ===
+Coach: Welcome SathishKumar R! Which interview track would you like to practice?
+Supported tracks: Backend Python, System Design, Machine Learning, SQL & Data Engineering
+
+--- UC-1_select_track ---
+User: Backend Python
+Coach [intent=select_track | tool=None | phase=in_progress | latency=27.92 ms]:
+Track selected: Backend Python.
+Question [PY-01 - Concurrency & the GIL]: In Python, when would you choose multiprocessing over asyncio or threading for a backend service, and how does the Global Interpreter Lock (GIL) influence that choice?
+
+--- UC-2_answer_py01 ---
+User: CPython uses a Global Interpreter Lock so only one thread runs Python bytecode at once. Because of that, CPU-bound workloads need multiprocessing across separate processes, whereas I/O-bound workloads fit asyncio or threading since blocking I/O releases the GIL. The trade-off is higher memory overhead and pickle IPC cost. For example, NumPy C extensions release the GIL, while sync calls block an event loop.
+Coach [intent=answer | tool=score_interview_answer | phase=in_progress | latency=36.45 ms]:
+Evaluation for PY-01 (Concurrency & the GIL): 9.23/10 [Strong]
+Rubric Breakdown:
+- Technical Accuracy (35%): 10.0/10 — Covered 3/3 core concept groups.
+- Depth & Trade-offs (25%): 9.0/10 — Explained concrete trade-offs and reasoning.
+- Clarity & Structure (20%): 9.0/10 — Clear, concise multi-point explanation.
+- Practical Examples & Edge Cases (20%): 8.4/10 — Included realistic edge cases or concrete examples.
+Strengths: Technical Accuracy; Depth & Trade-offs; Clarity & Structure; Practical Examples & Edge Cases
+Next Improvements: Strong coverage; consider mentioning production monitoring limits.
+
+Next Question [PY-02 - REST API Reliability & Idempotency]: How do you design an idempotent POST or payment-style endpoint in FastAPI so client retries do not create duplicate side effects?
+
+--- UC-4_hint_py02 ---
+User: I'm not sure where to start, can you give me a hint?
+Coach [intent=hint_request | tool=None | phase=in_progress | latency=26.72 ms]:
+Hint for PY-02 (REST API Reliability & Idempotency) [no score penalty]: Consider how the server recognizes a retried request versus a new one, and what happens if two identical retries arrive at the exact same millisecond.
+Take your time and share your explanation when ready.
+
+--- UC-2b_answer_py02 ---
+User: We should require an Idempotency-Key header stored with a unique constraint in the database so retried requests return the cached response instead of duplicating writes.
+Coach [intent=answer | tool=score_interview_answer | phase=in_progress | latency=36.58 ms]:
+Evaluation for PY-02 (REST API Reliability & Idempotency): 6.4/10 [Competent]
+Rubric Breakdown:
+- Technical Accuracy (35%): 10.0/10 — Covered 3/3 core concept groups.
+- Depth & Trade-offs (25%): 4.0/10 — Limited discussion of engineering trade-offs or failure costs.
+- Clarity & Structure (20%): 8.0/10 — Clear, concise multi-point explanation.
+- Practical Examples & Edge Cases (20%): 1.5/10 — Add a concrete example or edge-case failure mode.
+Strengths: Technical Accuracy; Clarity & Structure
+Next Improvements: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.; Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode.
+Progress Memory: Previous answer (PY-01, Concurrency & the GIL) scored 9.23/10 (delta: -2.83).
+
+Next Question [PY-03 - Memory Management & Generators]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?
+
+--- UC-3_recall_history ---
+User: How did I do compared to my first answer?
+Coach [intent=recall_history | tool=get_session_summary | phase=in_progress | latency=36.15 ms]:
+Here is your retained session progress (2 answered, avg 7.82/10):
+- Turn 2 [PY-01 - Concurrency & the GIL]: 9.23/10 | Gaps: Strong coverage; consider mentioning production monitoring limits.
+- Turn 4 [PY-02 - REST API Reliability & Idempotency]: 6.4/10 | Gaps: Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.
+Strongest criterion so far: Technical Accuracy.
+Priority area to improve: Practical Examples & Edge Cases.
+
+Active Question [PY-03]: Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?
+
+--- UC-5_end_session ---
+User: end interview
+Coach [intent=end_session | tool=get_session_summary | phase=completed | latency=27.12 ms]:
+Interview Session Summary (sess-118f8610)
+Candidate: SathishKumar R | Track: Backend Python
+Questions Answered: 2 | Average Score: 7.82/10
+Criterion Averages:
+- Technical Accuracy: 10.0/10
+- Depth & Trade-offs: 6.5/10
+- Clarity & Structure: 8.5/10
+- Practical Examples & Edge Cases: 4.95/10
+Strongest Area: Technical Accuracy
+Priority Focus Area: Practical Examples & Edge Cases
+Topics Covered: Concurrency & the GIL, REST API Reliability & Idempotency
