@@ -1271,7 +1271,7 @@
     }
 
     async function loadSessionsList() {
-      const resp = await fetch("/api/sessions");
+      const resp = await fetch("api/sessions");
       if (!resp.ok) return;
       const data = await resp.json();
       const container = document.getElementById("sessionList");
@@ -1300,7 +1300,7 @@
     }
 
     async function resumeSession(sessionId) {
-      const resp = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/history`);
+      const resp = await fetch(`api/sessions/${encodeURIComponent(sessionId)}/history`);
       if (!resp.ok) {
         showToast("Could not load session history.");
         return;
@@ -1374,7 +1374,7 @@
     async function startSession() {
       const candidateName = document.getElementById("candidateName").value.trim() || "Candidate";
       const track = document.getElementById("trackSelect").value || null;
-      const resp = await fetch("/api/sessions", {
+      const resp = await fetch("api/sessions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ candidate_name: candidateName, track })
@@ -1416,7 +1416,7 @@
       appendMessage("user", message.trim() ? message : "(empty)", candidateName, null);
 
       try {
-        const resp = await fetch("/api/chat", {
+        const resp = await fetch("api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ session_id: currentSessionId, message })
