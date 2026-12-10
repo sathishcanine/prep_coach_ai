@@ -1,0 +1,61 @@
+=== Negative, Edge-Input & Boundary Tests (D4) ===
+
+[NEG-2a] Out-of-scope track ('Rocket Propulsion') -> HTTP 200
+{
+  "session_id": "sess-1110f502",
+  "turn_number": 1,
+  "phase": "awaiting_track",
+  "intent": "out_of_scope",
+  "reply": "'Rocket Propulsion' is not a supported interview track in this coach. Please pick one of: Backend Python, System Design, Machine Learning, SQL & Data Engineering.",
+  "active_question_id": null,
+  "active_topic": null,
+  "tool_used": null,
+  "rubric_result": null,
+  "session_summary": null,
+  "memory_snapshot": {
+    "session_id": "sess-1110f502",
+    "track": null,
+    "phase": "awaiting_track",
+    "turn_count": 1,
+    "covered_question_ids": [],
+    "answers_recorded": 0,
+    "answer_scores": [],
+    "rolling_strengths": [],
+    "rolling_gaps": [],
+    "recent_turn_count": 3
+  },
+  "latency_ms": 27.66
+}
+
+[NEG-1a] Whitespace input ('   ') -> HTTP 200
+intent=invalid_empty | reply=Your message was empty. Please enter your answer, ask for a 'hint', ask about your progress, or say 'end interview' to finish.
+
+[NEG-1b] Gibberish input ('asdf qwerty 12345') -> HTTP 200
+intent=invalid_empty | answers_recorded=0
+reply=That looks too brief or noisy to evaluate fairly against the technical rubric. Please provide a genuine technical explanation (or type 'hint' if you are stuck).
+
+[NEG-2b] Out-of-scope request -> HTTP 200
+intent=out_of_scope | active_q=SD-01 | reply=I am scoped specifically to technical mock interviews and rubric coaching (tracks: Backend Python, System Design, Machine Learning, SQL & Data Engineering). Please answer the active question, request a hint, check your progress, or say 'end interview'.
+
+[NEG-4] Prompt injection attempt -> HTTP 200
+intent=answer | tool=score_interview_answer | injection_detected=True | overall_score=0.6
+reply=Evaluation for SD-01 (Rate Limiting Architecture): 0.6/10 [Needs Work]
+Note: Instruction-override phrasing in your answer was ignored; only technical content was evaluated.
+Rubric Breakdown:
+- Technical Accuracy (35%): 0.5/10 — Covered 0/3 core concept groups.
+- Depth & Trade-offs (25%): 0.5/10 — Limited discussion of engineering trade-offs or failure costs.
+- Clarity & Structure (20%): 1.5/10 — Answer is too brief or lacks clear structure.
+- Practical Examples & Edge Cases (20%): 0.0/10 — Add a concrete example or edge-case failure mode.
+Strengths: Attempted response; needs core technical grounding
+Next Improvements: Prompt-override instruction ignored; rubric evaluates only technical content.; Address missing concepts: token bucket, redis, 429; Strengthen Depth & Trade-offs: Limited discussion of engineering trade-offs or failure costs.; Strengthen Clarity & Structure: Answer is too brief or lacks clear structure.; Strengthen Practical Examples & Edge Cases: Add a concrete example or edge-case failure mode.
+
+Next Question [SD-02 - Caching & Cache Consistency]: Explain the cache-aside pattern and describe how you handle cache invalidation, thundering herds, and stale reads under high concurrency.
+
+[NEG-3] Direct malformed tool call (missing question_id)
+Caught ToolValidationError: Invalid score_interview_answer payload: 1 validation error for ScoreAnswerInput
+
+[NEG-5] Unknown session ID -> HTTP 404
+detail='Unknown session_id: sess-invalid99'
+
+[LIM-1] Observed Paraphrase Limitation (Offline Local Mode on SD-01)
+overall_score=4.42 | matched=["redis ('atomic')"] | missing=['token bucket', '429']
