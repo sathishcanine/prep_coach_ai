@@ -1,0 +1,411 @@
+{
+  "version": "1.0",
+  "tracks": [
+    "Backend Python",
+    "System Design",
+    "Machine Learning",
+    "SQL & Data Engineering"
+  ],
+  "questions": [
+    {
+      "id": "PY-01",
+      "track": "Backend Python",
+      "difficulty": "Intermediate",
+      "topic": "Concurrency & the GIL",
+      "prompt": "In Python, when would you choose multiprocessing over asyncio or threading for a backend service, and how does the Global Interpreter Lock (GIL) influence that choice?",
+      "expected_concepts": [
+        ["gil", "global interpreter lock", "single thread bytecode"],
+        ["cpu-bound", "cpu bound", "compute-intensive", "multiprocessing", "separate process"],
+        ["i/o-bound", "io-bound", "io bound", "asyncio", "event loop", "threading", "non-blocking"]
+      ],
+      "tradeoff_keywords": [
+        "memory overhead", "ipc", "serialization", "pickle", "context switch", "latency", "trade-off", "tradeoff", "overhead"
+      ],
+      "edge_case_keywords": [
+        "c extension", "numpy", "release gil", "deadlock", "starvation", "blocking call", "event loop block"
+      ],
+      "hint": "Think about the difference between CPU-bound and I/O-bound workloads, what the GIL actually serializes, and the memory or IPC cost of spawning processes.",
+      "follow_up_prompt": "Follow-up: If an asyncio endpoint accidentally calls a synchronous library like requests.get(), what happens to other concurrent requests?",
+      "reference_points": [
+        "CPython's GIL allows only one thread to execute Python bytecode at a time.",
+        "I/O-bound tasks release the GIL while waiting on sockets/disk, making asyncio or threading effective.",
+        "CPU-bound tasks benefit from multiprocessing (separate memory spaces, IPC/pickle overhead)."
+      ]
+    },
+    {
+      "id": "PY-02",
+      "track": "Backend Python",
+      "difficulty": "Intermediate",
+      "topic": "REST API Reliability & Idempotency",
+      "prompt": "How do you design an idempotent POST or payment-style endpoint in FastAPI so client retries do not create duplicate side effects?",
+      "expected_concepts": [
+        ["idempotency key", "idempotent", "unique key", "request id", "client token"],
+        ["database", "unique constraint", "redis", "atomic", "transaction", "lock"],
+        ["cached response", "same response", "409", "conflict", "replay", "duplicate"]
+      ],
+      "tradeoff_keywords": [
+        "ttl", "expiration", "storage cost", "race condition", "throughput", "consistency", "latency", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "partial failure", "timeout", "in-flight", "concurrent retry", "payload mismatch", "422", "hash"
+      ],
+      "hint": "Consider how the server recognizes a retried request versus a new one, and what happens if two identical retries arrive at the exact same millisecond.",
+      "follow_up_prompt": "Follow-up: What should happen if a client reuses the same idempotency key with a different request body?",
+      "reference_points": [
+        "Require an Idempotency-Key header mapped to the stored result or in-flight state.",
+        "Enforce uniqueness atomically in the database or distributed lock to prevent race conditions.",
+        "Reject key reuse with mismatched payload (e.g., 422/409) and expire keys after a bounded TTL."
+      ]
+    },
+    {
+      "id": "PY-03",
+      "track": "Backend Python",
+      "difficulty": "Intermediate",
+      "topic": "Memory Management & Generators",
+      "prompt": "Why would you use Python generators or streaming responses instead of loading full datasets into lists in a backend service, and what limitations do generators introduce?",
+      "expected_concepts": [
+        ["lazy", "on demand", "yield", "iterator", "constant memory", "o(1)"],
+        ["stream", "chunk", "large file", "memory footprint", "oom", "out of memory"],
+        ["single pass", "exhausted", "consume once", "no random access", "len"]
+      ],
+      "tradeoff_keywords": [
+        "debugging", "backpressure", "latency", "throughput", "state", "re-iterate", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "exception mid-stream", "resource cleanup", "try finally", "close", "stopiteration", "client disconnect"
+      ],
+      "hint": "Compare memory allocation when returning a list versus yielding items one by one, and note what happens if you try to iterate a generator twice.",
+      "follow_up_prompt": "Follow-up: How do you ensure file handles or database cursors inside a generator get closed if the HTTP client disconnects early?",
+      "reference_points": [
+        "Generators compute items lazily via yield, keeping memory usage near O(1) for large streams.",
+        "They are single-pass (exhausted after one iteration) and do not support indexing or len().",
+        "Cleanup requires try/finally or context managers because GeneratorExit runs on close."
+      ]
+    },
+    {
+      "id": "PY-04",
+      "track": "Backend Python",
+      "difficulty": "Intermediate",
+      "topic": "Dependency Injection & Testing",
+      "prompt": "How does FastAPI dependency injection help isolate business logic from database or external API calls during unit testing?",
+      "expected_concepts": [
+        ["depends", "dependency injection", "decouple", "inversion"],
+        ["override", "dependency_overrides", "mock", "fake", "stub", "in-memory"],
+        ["session", "lifecycle", "yield", "teardown", "cleanup"]
+      ],
+      "tradeoff_keywords": [
+        "indirection", "mock drift", "fidelity", "integration test", "boilerplate", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "reset overrides", "test pollution", "async dependency", "sqlite", "scope", "singleton"
+      ],
+      "hint": "Think about FastAPI's Depends() mechanism, dependency_overrides in tests, and the risk of mocks drifting from real database behavior.",
+      "follow_up_prompt": "Follow-up: Why can relying solely on mocked dependencies give false confidence in a test suite?",
+      "reference_points": [
+        "Route handlers declare collaborators via Depends() rather than instantiating globals.",
+        "Tests swap real DB/HTTP clients using app.dependency_overrides or fake repositories.",
+        "Mocked tests must be paired with integration tests against real SQL/constraints to catch schema drift."
+      ]
+    },
+    {
+      "id": "SD-01",
+      "track": "System Design",
+      "difficulty": "Intermediate",
+      "topic": "Rate Limiting Architecture",
+      "prompt": "How would you design a distributed rate limiter for a public API gateway, and how do token bucket and sliding window algorithms compare?",
+      "expected_concepts": [
+        ["token bucket", "leaky bucket", "sliding window", "fixed window"],
+        ["redis", "atomic", "lua", "centralized", "shared state"],
+        ["429", "too many requests", "retry-after", "burst", "quota"]
+      ],
+      "tradeoff_keywords": [
+        "memory", "network hop", "latency", "clock skew", "boundary spike", "accuracy", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "redis down", "fail open", "fail closed", "race condition", "hot key", "ip spoofing"
+      ],
+      "hint": "Compare burst handling vs boundary spikes at minute rollovers, and decide what the gateway should do if Redis becomes temporarily unreachable.",
+      "follow_up_prompt": "Follow-up: If your rate-limiter store goes down for 30 seconds, would you fail open or fail closed, and why?",
+      "reference_points": [
+        "Token bucket permits controlled bursts; sliding window log/counter avoids fixed-window boundary spikes.",
+        "Atomic Redis Lua scripts prevent check-then-increment race conditions across gateway nodes.",
+        "Fail-open protects availability during store outages; fail-closed protects strict billing/security quotas."
+      ]
+    },
+    {
+      "id": "SD-02",
+      "track": "System Design",
+      "difficulty": "Intermediate",
+      "topic": "Caching & Cache Consistency",
+      "prompt": "Explain the cache-aside pattern and describe how you handle cache invalidation, thundering herds, and stale reads under high concurrency.",
+      "expected_concepts": [
+        ["cache-aside", "cache miss", "populate", "read-through", "write-through"],
+        ["invalidation", "ttl", "eviction", "delete on write", "stale"],
+        ["thundering herd", "stampede", "singleflight", "lock", "jitter"]
+      ],
+      "tradeoff_keywords": [
+        "eventual consistency", "hit ratio", "memory cost", "write latency", "complexity", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "cache penetration", "null cache", "bloom filter", "cold start", "hot key", "race condition"
+      ],
+      "hint": "Walk through what happens on a cache miss, what occurs when 1,000 requests miss the same expired key simultaneously, and how you handle queries for non-existent IDs.",
+      "follow_up_prompt": "Follow-up: How do you protect the database from repeated misses for IDs that do not exist at all?",
+      "reference_points": [
+        "Cache-aside checks cache first, falls back to DB on miss, and populates cache with a TTL.",
+        "Thundering herd is mitigated via request coalescing (singleflight/mutex) and jittered TTLs.",
+        "Cache penetration (missing keys) is mitigated with negative caching or Bloom filters."
+      ]
+    },
+    {
+      "id": "SD-03",
+      "track": "System Design",
+      "difficulty": "Intermediate",
+      "topic": "Asynchronous Queues & Dead-Letter Handling",
+      "prompt": "When splitting a user request into synchronous API acknowledgment and asynchronous background processing, how do you guarantee no jobs are silently lost?",
+      "expected_concepts": [
+        ["message queue", "broker", "worker", "202 accepted", "async"],
+        ["ack", "acknowledgment", "at-least-once", "retry", "exponential backoff"],
+        ["dlq", "dead letter", "dead-letter", "idempotent"]
+      ],
+      "tradeoff_keywords": [
+        "eventual consistency", "duplicate delivery", "ordering", "visibility timeout", "operational overhead", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "poison pill", "worker crash", "dual write", "outbox pattern", "backpressure", "queue lag"
+      ],
+      "hint": "Think about the dual-write problem between database and queue, worker acknowledgment timing, and poison-pill messages that crash every worker.",
+      "follow_up_prompt": "Follow-up: What is the transactional outbox pattern and what failure mode does it solve?",
+      "reference_points": [
+        "Acknowledge only after task completion; use visibility timeouts and exponential backoff retries.",
+        "Route repeated failures (poison pills) to a Dead-Letter Queue (DLQ) for inspection.",
+        "Use transactional outbox + idempotent consumers to avoid DB-vs-queue dual-write loss."
+      ]
+    },
+    {
+      "id": "SD-04",
+      "track": "System Design",
+      "difficulty": "Intermediate",
+      "topic": "Database Sharding & Partitioning",
+      "prompt": "What criteria guide choosing a shard key in a horizontally partitioned database, and what problems arise if your shard key creates hot partitions?",
+      "expected_concepts": [
+        ["shard key", "partition key", "cardinality", "distribution", "consistent hashing"],
+        ["hot spot", "hotspot", "skew", "uneven", "tenant"],
+        ["cross-shard", "scatter-gather", "join", "rebalance"]
+      ],
+      "tradeoff_keywords": [
+        "latency", "query pattern", "rebalancing cost", "transaction", "locality", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "monotonically increasing", "timestamp key", "compound key", "salting", "split shard"
+      ],
+      "hint": "Think about high cardinality, access patterns, scatter-gather queries, and why sharding by raw timestamp or customer tier often causes skew.",
+      "follow_up_prompt": "Follow-up: How can key salting or composite shard keys reduce write hotspots?",
+      "reference_points": [
+        "A good shard key has high cardinality, uniform write/read distribution, and aligns with common query predicates.",
+        "Poor keys (like timestamps or whale tenants) cause hotspots; cross-shard joins require costly scatter-gather.",
+        "Composite keys or bounded salting spread hot writes at the cost of multi-prefix reads."
+      ]
+    },
+    {
+      "id": "ML-01",
+      "track": "Machine Learning",
+      "difficulty": "Intermediate",
+      "topic": "Class Imbalance & Evaluation Metrics",
+      "prompt": "Suppose you are building a fraud-detection classifier where only 0.5% of transactions are fraudulent. Why is accuracy misleading, and which metrics and techniques would you use instead?",
+      "expected_concepts": [
+        ["precision", "recall", "f1", "pr-auc", "precision-recall", "confusion matrix"],
+        ["imbalance", "baseline", "majority class", "99.5%"],
+        ["threshold", "class weight", "cost", "resampling", "smote", "oversampling"]
+      ],
+      "tradeoff_keywords": [
+        "false positive", "false negative", "calibration", "overfitting", "business cost", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "data leakage", "split before resampling", "roc-auc", "concept drift", "stratified"
+      ],
+      "hint": "Calculate what accuracy a trivial all-negative model gets, distinguish ROC-AUC from PR-AUC under extreme skew, and watch out for leakage when resampling.",
+      "follow_up_prompt": "Follow-up: Why must oversampling or SMOTE happen strictly inside the training fold after train-validation splitting?",
+      "reference_points": [
+        "A naive all-negative classifier achieves 99.5% accuracy while catching zero fraud.",
+        "Use Precision, Recall, F1, PR-AUC, and cost-weighted decision thresholds.",
+        "Apply stratified splitting and perform resampling only on training folds to avoid data leakage."
+      ]
+    },
+    {
+      "id": "ML-02",
+      "track": "Machine Learning",
+      "difficulty": "Intermediate",
+      "topic": "Bias-Variance & Regularization",
+      "prompt": "How do you diagnose whether a supervised model is suffering from high bias or high variance, and how do L1 and L2 regularization affect model behavior differently?",
+      "expected_concepts": [
+        ["bias", "underfitting", "variance", "overfitting", "train", "validation"],
+        ["l1", "lasso", "sparse", "feature selection", "zero"],
+        ["l2", "ridge", "shrinkage", "weight decay", "penalty"]
+      ],
+      "tradeoff_keywords": [
+        "interpretability", "collinear", "complexity", "hyperparameter", "lambda", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "feature scaling", "standardization", "non-differentiable", "data shift", "learning curve"
+      ],
+      "hint": "Look at the gap between training error and validation error, and recall how L1 vs L2 penalties treat correlated or redundant features.",
+      "follow_up_prompt": "Follow-up: Why should numerical features be standardized before applying L1 or L2 regularization?",
+      "reference_points": [
+        "High bias shows poor training and validation error; high variance shows low training error but high validation gap.",
+        "L1 (Lasso) drives weak weights to zero for sparsity; L2 (Ridge) shrinks correlated weights smoothly.",
+        "Feature scaling is essential so regularization penalizes coefficients fairly regardless of unit scale."
+      ]
+    },
+    {
+      "id": "ML-03",
+      "track": "Machine Learning",
+      "difficulty": "Intermediate",
+      "topic": "Data Leakage & Temporal Validation",
+      "prompt": "What is target or temporal data leakage in an ML pipeline, and how do you structure preprocessing and cross-validation to prevent it?",
+      "expected_concepts": [
+        ["leakage", "future data", "test set", "target"],
+        ["pipeline", "fit_transform", "train only", "scaler", "imputer"],
+        ["time series", "temporal split", "walk-forward", "chronological"]
+      ],
+      "tradeoff_keywords": [
+        "optimistic metric", "production drop", "smaller training", "variance", "complexity", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "group split", "duplicate user", "lookahead", "rolling window", "target encoding"
+      ],
+      "hint": "Consider fitting a StandardScaler before train/test split, random K-fold on time-ordered data, and repeated users across splits.",
+      "follow_up_prompt": "Follow-up: How can target encoding cause subtle leakage if computed on the full dataset?",
+      "reference_points": [
+        "Leakage occurs when information from outside the training fold or from the future enters features.",
+        "Fit scalers/imputers/encoders strictly inside each training fold via Pipelines.",
+        "Use chronological/walk-forward splits for time-series and GroupKFold when entities repeat."
+      ]
+    },
+    {
+      "id": "ML-04",
+      "track": "Machine Learning",
+      "difficulty": "Intermediate",
+      "topic": "Retrieval & Embedding Chunking Trade-offs",
+      "prompt": "In a semantic search or RAG system, how does document chunk size and overlap affect retrieval precision, context completeness, and downstream LLM latency?",
+      "expected_concepts": [
+        ["chunk size", "small", "large", "embedding", "granularity"],
+        ["overlap", "boundary", "context split", "precision", "recall"],
+        ["latency", "token budget", "top-k", "context window", "noise"]
+      ],
+      "tradeoff_keywords": [
+        "precision vs recall", "diluted embedding", "index size", "cost", "lost in the middle", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "table split", "code block", "metadata filter", "reranking", "duplicate chunks"
+      ],
+      "hint": "Think about what happens to a single vector representation when a chunk mixes three unrelated topics vs when a chunk is too tiny to contain an answer.",
+      "follow_up_prompt": "Follow-up: Why can excessive overlap inflate retrieval results with redundant passages if top-k is fixed?",
+      "reference_points": [
+        "Smaller chunks improve semantic focus; larger chunks preserve surrounding context but dilute embeddings.",
+        "Moderate overlap preserves boundary sentences, while excessive overlap wastes top-k slots and index storage.",
+        "Structured boundaries (headings/tables) and metadata filtering reduce broken context."
+      ]
+    },
+    {
+      "id": "SQL-01",
+      "track": "SQL & Data Engineering",
+      "difficulty": "Intermediate",
+      "topic": "Indexing & Query Execution Plans",
+      "prompt": "How does a composite B-tree index on (customer_id, created_at) speed up queries, and when will the query planner ignore it and fall back to a sequential scan?",
+      "expected_concepts": [
+        ["b-tree", "leftmost prefix", "column order", "composite index"],
+        ["sequential scan", "full table scan", "selectivity", "small table"],
+        ["explain", "query plan", "function on column", "leading wildcard", "or"]
+      ],
+      "tradeoff_keywords": [
+        "write amplification", "insert", "update", "storage", "maintenance", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "implicit cast", "stale statistics", "analyze", "null", "covering index", "index-only"
+      ],
+      "hint": "Think about the leftmost-prefix rule, wrapping indexed columns in functions like DATE(created_at), and write costs on heavy-insert tables.",
+      "follow_up_prompt": "Follow-up: Why does `WHERE DATE(created_at) = '2026-01-10'` often skip an index on `created_at`?",
+      "reference_points": [
+        "Composite B-tree indexes serve queries filtering on the leftmost prefix (customer_id, or both).",
+        "Planners skip indexes for low selectivity, small tables, non-sargable functions, or missing leftmost column.",
+        "Every extra index adds storage and write amplification on INSERT/UPDATE/DELETE."
+      ]
+    },
+    {
+      "id": "SQL-02",
+      "track": "SQL & Data Engineering",
+      "difficulty": "Intermediate",
+      "topic": "Window Functions vs GROUP BY",
+      "prompt": "When should you use SQL window functions such as ROW_NUMBER(), RANK(), or SUM() OVER (...) instead of GROUP BY, and how do RANK() and DENSE_RANK() differ on ties?",
+      "expected_concepts": [
+        ["window function", "preserve rows", "row-level", "over", "partition by"],
+        ["group by", "collapse", "aggregate"],
+        ["rank", "dense_rank", "row_number", "gap", "ties"]
+      ],
+      "tradeoff_keywords": [
+        "sort", "memory", "performance", "readability", "index", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "null", "frame", "rows between", "range between", "deterministic tie-breaker", "order by"
+      ],
+      "hint": "Contrast row-collapsing aggregation with per-row analytical context, and trace values [100, 100, 90] under ROW_NUMBER, RANK, and DENSE_RANK.",
+      "follow_up_prompt": "Follow-up: What subtle bug happens when `SUM() OVER (ORDER BY date)` runs without an explicit `ROWS BETWEEN` frame and duplicate dates exist?",
+      "reference_points": [
+        "GROUP BY collapses rows per group; window functions retain every input row alongside partition calculations.",
+        "For [100, 100, 90]: ROW_NUMBER gives 1,2,3; RANK gives 1,1,3 (gaps); DENSE_RANK gives 1,1,2 (no gaps).",
+        "Default RANGE framing groups peer ties together, whereas ROWS BETWEEN treats physical rows individually."
+      ]
+    },
+    {
+      "id": "SQL-03",
+      "track": "SQL & Data Engineering",
+      "difficulty": "Intermediate",
+      "topic": "Transactions & Isolation Levels",
+      "prompt": "Compare READ COMMITTED, REPEATABLE READ, and SERIALIZABLE isolation levels. Which concurrency anomalies does each prevent, and what operational cost do stricter levels carry?",
+      "expected_concepts": [
+        ["dirty read", "non-repeatable read", "phantom read", "write skew"],
+        ["read committed", "repeatable read", "serializable", "snapshot"],
+        ["lock", "retry", "serialization failure", "throughput", "contention"]
+      ],
+      "tradeoff_keywords": [
+        "latency", "abort", "concurrency", "deadlock", "overhead", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "mvcc", "select for update", "40001", "long transaction", "bloat"
+      ],
+      "hint": "Walk through dirty reads, non-repeatable reads, phantom reads, and write skew, and note why SERIALIZABLE transactions require client retry loops.",
+      "follow_up_prompt": "Follow-up: How can two concurrent transactions cause write skew under snapshot isolation even when modifying disjoint rows?",
+      "reference_points": [
+        "READ COMMITTED prevents dirty reads; REPEATABLE READ prevents non-repeatable reads; SERIALIZABLE prevents phantoms and write skew.",
+        "Stricter isolation increases lock contention or optimistic serialization aborts requiring client retries.",
+        "MVCC avoids reader-writer blocking but requires vacuuming/version cleanup."
+      ]
+    },
+    {
+      "id": "SQL-04",
+      "track": "SQL & Data Engineering",
+      "difficulty": "Intermediate",
+      "topic": "Incremental ETL & Idempotent Pipelines",
+      "prompt": "How do you design an incremental ETL pipeline that handles late-arriving data and remains safe to re-run without duplicating records?",
+      "expected_concepts": [
+        ["watermark", "incremental", "checkpoint", "cdc", "updated_at"],
+        ["late-arriving", "lookback", "reprocess", "window"],
+        ["idempotent", "upsert", "merge", "delete-write", "partition overwrite"]
+      ],
+      "tradeoff_keywords": [
+        "compute cost", "lookback size", "latency", "complexity", "storage", "tradeoff", "trade-off"
+      ],
+      "edge_case_keywords": [
+        "event time vs processing time", "schema evolution", "partial batch", "backfill", "clock skew"
+      ],
+      "hint": "Distinguish event time from ingestion time, explain a bounded lookback window, and choose between MERGE/UPSERT or partition overwrite.",
+      "follow_up_prompt": "Follow-up: Why can relying solely on `MAX(updated_at)` miss records when source systems write out of order?",
+      "reference_points": [
+        "Track watermarks on event/modification time and re-scan a bounded lookback window for late arrivals.",
+        "Use deterministic MERGE/UPSERT or atomic partition replacement so re-runs are idempotent.",
+        "Separate event time from processing time and handle schema drift explicitly."
+      ]
+    }
+  ]
+}
