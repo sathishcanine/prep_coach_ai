@@ -1,0 +1,8 @@
+Microsoft Stream Demonstration Link: https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05083_wilp_bits-pilani_ac_in/IQCRQkow843IQ6oXmlzcS_rxAVlld6GMZe_CyCYRJuMzZ-4?e=MpGeGa
+GitHub Repository URL: https://github.com/sathishcanine/prep_coach_ai
+GitHub Release Tag: assignment-1
+
+Pre-Submission Playback Verification Checklist:
+[ ] Link opens in institutional Microsoft Stream with BITS Pilani faculty view permission enabled
+[ ] Duration is 12-20 minutes with all 4 members speaking and running their own code
+[ ] Timestamps match Section 8 of the PDF report and CONTRIBUTIONS.md
