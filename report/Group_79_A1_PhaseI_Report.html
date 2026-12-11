@@ -433,12 +433,61 @@ Project Number P = 7 + 1 = 8  -->  P08 (Technical Interview Practice Coach)</pre
 <p>
   <strong>L1–L3 Dialogue &amp; Guardrails (<code>src/orchestrator.py</code>):</strong> Every call to <code>handle_turn()</code> loads persisted state via <code>memory.get_session()</code>, strips whitespace, rejects empty or &gt;6000-character inputs as <code>invalid_empty</code>, and screens for out-of-scope requests (such as cover-letter writing or unsupported tracks) before routing intents. Word-boundary regex patterns in <code>HINT_PHRASES</code> and <code>RECALL_PHRASES</code> prevent technical answers containing words like <em>"compare"</em> from misrouting. Low-signal gibberish (e.g., <code>"asdf qwerty 12345"</code>) is intercepted via <code>_is_low_signal_text()</code> without advancing <code>current_question_id</code> or writing noisy zero scores to <code>answer_history</code>.
 </p>
+<p><em>Code excerpt — <code>src/orchestrator.py</code>, <code>_classify_intent()</code> (lines 231–256):</em></p>
+<pre>def _classify_intent(self, state: SessionState, text: str) -&gt; IntentType:
+    lowered = text.lower().strip()
+
+    if any(re.search(pat, lowered) for pat in OUT_OF_SCOPE_PATTERNS):
+        return IntentType.OUT_OF_SCOPE
+
+    if lowered in END_SESSION_PHRASES or "end interview" in lowered or "end session" in lowered:
+        return IntentType.END_SESSION
+    ...
+    if any(re.search(pat, lowered) for pat in HINT_PHRASES) and len(lowered.split()) &lt;= 18:
+        return IntentType.HINT_REQUEST
+
+    if any(re.search(pat, lowered) for pat in RECALL_PHRASES) and len(lowered.split()) &lt;= 24:
+        return IntentType.RECALL_HISTORY
+    ...
+    return IntentType.ANSWER</pre>
 <p>
   <strong>L4 Validated Rubric Tool (<code>src/rubric_tool.py</code>):</strong> <code>RubricToolDispatcher.execute()</code> checks membership in <code>ALLOWED_TOOLS = {"score_interview_answer", "get_session_summary"}</code> and validates arguments against <code>ScoreAnswerInput</code>. Answers are scored across four weighted criteria: <em>Technical Accuracy</em> (35%, concept-group coverage with separator normalization for terms like <code>Idempotency-Key</code>), <em>Depth &amp; Trade-offs</em> (25%), <em>Clarity &amp; Structure</em> (20%), and <em>Practical Examples &amp; Edge Cases</em> (20%). Prompt-override phrases trigger <code>injection_detected=True</code> so adversarial instructions cannot inflate scores.
 </p>
+<p><em>Code excerpt — <code>src/rubric_tool.py</code>, allowlist check and payload validation (lines 130, 166–184):</em></p>
+<pre>ALLOWED_TOOLS = {"score_interview_answer", "get_session_summary"}
+
+def execute(self, tool_name: str, arguments: Dict[str, Any]) -&gt; Any:
+    """Dispatch an allowlisted tool call after validating tool name and payload."""
+    if tool_name not in self.ALLOWED_TOOLS:
+        raise ToolValidationError(
+            f"Tool '{tool_name}' is not allowlisted. Permitted: {sorted(self.ALLOWED_TOOLS)}"
+        )
+    return self._handlers[tool_name](arguments)
+
+def _run_score_answer(self, arguments: Dict[str, Any]) -&gt; ScoreAnswerOutput:
+    try:
+        payload = ScoreAnswerInput(**arguments)
+    except ValidationError as exc:
+        raise ToolValidationError(f"Invalid score_interview_answer payload: {exc}") from exc</pre>
 <p>
   <strong>L5 Memory Store (<code>src/memory_store.py</code>):</strong> Uses parameterized SQLite queries under <code>PRAGMA foreign_keys = ON</code>. Each scored turn atomically appends to <code>answer_history</code>, updates <code>covered_question_ids</code> and rolling strengths/gaps in <code>sessions</code>, and logs both user and coach turns to <code>turns</code>.
 </p>
+<p><em>Code excerpt — <code>src/memory_store.py</code>, <code>record_answer()</code> (lines 242–268):</em></p>
+<pre>def record_answer(self, record: AnswerHistoryRecord) -&gt; AnswerHistoryRecord:
+    """Store an evaluated candidate answer in L5 answer history."""
+    with self._connect() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO answer_history (
+                session_id, turn_number, question_id, topic, question_prompt,
+                candidate_answer, overall_score, criteria_scores_json,
+                strengths_json, improvements_json, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (record.session_id, record.turn_number, record.question_id, ...),
+        )
+        record.answer_id = cur.lastrowid
+    return record</pre>
 
 <!-- 6. FIVE EXECUTED SCENARIOS -->
 <h1 class="sec">6. Executed Scenarios and Real Runtime Evidence (D3)</h1>
